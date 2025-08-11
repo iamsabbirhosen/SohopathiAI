@@ -2,11 +2,7 @@ export interface User {
   id: string;
   email: string;
   name: string;
-<<<<<<< HEAD
-  role: 'student';
-=======
   role: 'student' | 'teacher';
->>>>>>> 6918663 (Initial prototype)
   language: 'Bangla' | 'English';
   class?: number;
 }
@@ -36,8 +32,6 @@ export const DUMMY_USERS: User[] = [
     language: 'Bangla',
     class: 10,
   },
-<<<<<<< HEAD
-=======
   {
     id: '4',
     email: 'teacher@eduapp.com',
@@ -45,5 +39,4 @@ export const DUMMY_USERS: User[] = [
     role: 'teacher',
     language: 'English',
   },
->>>>>>> 6918663 (Initial prototype)
 ];
