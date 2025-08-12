@@ -22,6 +22,7 @@ export default function LearnPage({ params }: { params: { slug: string[] } }) {
 
   const { classLevel, subject, chapter, topic } = topicData;
 
+  // Reverted to mock content to prevent server crashes.
   const pdfContent = `This is mock content for the topic: ${topic.name}. The actual PDF could not be processed.`;
   
   // This is a server component, so we can't use the useTranslation hook directly.
