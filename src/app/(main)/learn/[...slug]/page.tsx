@@ -11,9 +11,8 @@ import {
 import Link from 'next/link';
 import { LearnViewTabs } from '@/components/learn/learn-view-tabs';
 import React from 'react';
-import { extractTextFromPdf } from '@/lib/pdf-parser';
 
-export default async function LearnPage({ params }: { params: { slug: string[] } }) {
+export default function LearnPage({ params }: { params: { slug: string[] } }) {
   const { slug } = params;
   const topicData = getTopicBySlug(slug);
 
@@ -23,13 +22,7 @@ export default async function LearnPage({ params }: { params: { slug: string[] }
 
   const { classLevel, subject, chapter, topic } = topicData;
 
-  let pdfContent = `This is mock content for the topic: ${topic.name}. The actual PDF could not be processed.`;
-  try {
-    pdfContent = await extractTextFromPdf(topic.pdfUrl);
-  } catch (error) {
-    console.error(`Failed to extract text from PDF for topic ${topic.name}:`, error);
-    // The default mock content will be used.
-  }
+  const pdfContent = `This is mock content for the topic: ${topic.name}. The actual PDF could not be processed.`;
   
   // This is a server component, so we can't use the useTranslation hook directly.
   // We'll assume a mechanism to get the user's language preference.
