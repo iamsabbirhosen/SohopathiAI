@@ -9,20 +9,12 @@ import {
   BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
 import Link from 'next/link';
-import { PdfViewer } from '@/components/learn/pdf-viewer';
-import { DiagnosticTest } from '@/components/learn/diagnostic-test';
-import { AiExplanation } from '@/components/learn/ai-explanation';
-import { ChatBot } from '@/components/learn/chat-bot';
-import { Card, CardContent } from '@/components/ui/card';
-import { Book, Bot, MessageSquare, TestTubeDiagonal } from 'lucide-react';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import React from 'react';
-import { translations } from '@/lib/locales';
 import { LearnViewTabs } from '@/components/learn/learn-view-tabs';
+import React from 'react';
+import { extractTextFromPdf } from '@/lib/pdf-parser';
 
-
-export default function LearnPage({ params }: { params: { slug: string[] } }) {
-  const { slug } = React.use(params);
+export default async function LearnPage({ params }: { params: { slug: string[] } }) {
+  const { slug } = params;
   const topicData = getTopicBySlug(slug);
 
   if (!topicData) {
@@ -30,12 +22,18 @@ export default function LearnPage({ params }: { params: { slug: string[] } }) {
   }
 
   const { classLevel, subject, chapter, topic } = topicData;
-  const mockPdfContent = `Content from PDF for topic: ${topic.name}. This is used to simulate content extraction for AI processing.`;
+
+  let pdfContent = `This is mock content for the topic: ${topic.name}. The actual PDF could not be processed.`;
+  try {
+    pdfContent = await extractTextFromPdf(topic.pdfUrl);
+  } catch (error) {
+    console.error(`Failed to extract text from PDF for topic ${topic.name}:`, error);
+    // The default mock content will be used.
+  }
   
-  // Since this is a server component now, we can't use hooks directly.
-  // We'll determine the language from user settings if available, or default to English.
-  // For the prototype, we'll assume a mechanism to get the user's language preference.
-  // Let's default to English for now and pass names down.
+  // This is a server component, so we can't use the useTranslation hook directly.
+  // We'll assume a mechanism to get the user's language preference.
+  // For the prototype, we'll default to English.
   const isBangla = false; // This would be derived from user session in a real app.
   const topicName = isBangla ? topic.name_bn : topic.name;
   
@@ -76,7 +74,7 @@ export default function LearnPage({ params }: { params: { slug: string[] } }) {
       
       <LearnViewTabs
         topic={topic}
-        mockPdfContent={mockPdfContent}
+        pdfContent={pdfContent}
       />
     </div>
   );

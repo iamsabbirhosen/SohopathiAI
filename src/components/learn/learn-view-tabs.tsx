@@ -25,10 +25,10 @@ type View = 'materials' | 'test' | 'ai-explanation' | 'chat';
 
 interface LearnViewTabsProps {
   topic: Topic;
-  mockPdfContent: string;
+  pdfContent: string;
 }
 
-export function LearnViewTabs({ topic, mockPdfContent }: LearnViewTabsProps) {
+export function LearnViewTabs({ topic, pdfContent }: LearnViewTabsProps) {
   const { t } = useTranslation();
   const isMobile = useIsMobile();
   const [activeView, setActiveView] = useState<View>('materials');
@@ -55,7 +55,7 @@ export function LearnViewTabs({ topic, mockPdfContent }: LearnViewTabsProps) {
           <Card>
             <CardContent className="p-4 md:p-6 flex justify-center">
               <div className="w-full max-w-2xl">
-                <DiagnosticTest pdfContent={mockPdfContent} />
+                <DiagnosticTest pdfContent={pdfContent} />
               </div>
             </CardContent>
           </Card>
@@ -64,7 +64,7 @@ export function LearnViewTabs({ topic, mockPdfContent }: LearnViewTabsProps) {
         return (
           <Card>
             <CardContent className="p-4 md:p-6">
-              <AiExplanation topicContent={mockPdfContent} />
+              <AiExplanation topicContent={pdfContent} />
             </CardContent>
           </Card>
         );
@@ -72,7 +72,7 @@ export function LearnViewTabs({ topic, mockPdfContent }: LearnViewTabsProps) {
         return (
           <Card>
             <CardContent className="p-4 md:p-6">
-              <ChatBot pdfContent={mockPdfContent} />
+              <ChatBot pdfContent={pdfContent} />
             </CardContent>
           </Card>
         );
