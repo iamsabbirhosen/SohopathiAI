@@ -47,13 +47,13 @@ Topic Content:
 Please explain this content in {{language}}.
 
 Your explanation style should be:
-{{#if (eq mode "teacher")}}
+{{#if isTeacher}}
 Like a knowledgeable and patient teacher. Be structured, clear, and comprehensive.
 {{/if}}
-{{#if (eq mode "fun")}}
+{{#if isFun}}
 In a fun, engaging, and creative way, using analogies and real-world examples.
 {{/if}}
-{{#if (eq mode "simple")}}
+{{#if isSimple}}
 In the simplest way possible, using easy-to-understand language for someone who is new to the topic.
 {{/if}}
 `,
@@ -66,7 +66,12 @@ const generateAiExplanationFlow = ai.defineFlow(
     outputSchema: GenerateAiExplanationOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
+    const {output} = await prompt({
+        ...input,
+        isTeacher: input.mode === 'teacher',
+        isFun: input.mode === 'fun',
+        isSimple: input.mode === 'simple',
+    });
     return output!;
   }
 );
